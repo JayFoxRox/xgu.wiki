@@ -73,3 +73,13 @@ The assumption is that we gain a bit by doing the decoding on the GPU (but this 
 
 For encoding textures on the GPU we don't have many options, so we'd likely have to resort to returning linear results.
 We can try different approximations, but we'd lose more precision because we also have to encode a mapping from our custom format to gamma 2.2 (or whatever the display device expects) in the GPU gamma table.
+
+## Color remapping using LUT
+
+*@JayFoxRox has already started implementation of this technique in https://github.com/JayFoxRox/nxdk/pull/80.*
+
+There might be situations where the user wants to invert or post-process their image.
+
+We should have a sample which shows how do arbitrary mappings using a lookup-table with different options that are possible on the GPU.
+This includes 1D LUTs, 2D LUTs and potentially 3D LUTs.
+
