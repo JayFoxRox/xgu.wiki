@@ -52,3 +52,15 @@ This would free the CPU for other tasks.
 
 Ideally our implementation of the particle system for the sample would also support precomputed collisions by calculating the time of collision, setting the particle lifetime accordingly, and enabling a particle in another particle system which would reflect the particle with collision response (bouncing / sliding / ...).
 This pre-computation would probably have to be done on the CPU, but it's hopefully cheap enough to compute.
+
+## Particle system using register-combiner
+
+We can do limited-precision per-particle computations in a register combiner.
+
+The per-pixel processing capabilities of GPUs have successfully been used to simulate water by drawing ripples into a heightmap and processing it through the fragment shader over time.
+Even for old GPUs like GeForce 3, there has been [a sample for doing Conway's "Game of Life" with per-pixel processing](http://download.nvidia.com/developer/SDK/Individual_Samples/samples.html#GL_GameOfLife).
+
+On the original Xbox, we have the benefit of knowing the GPU formats. So we are able to draw pixels which contain vertex data (Example: RGB = XYZ) without any additional copies for format conversion. Neighboring pixels could be used to add more vertex attributes. Neighbouring channels could be used to encode higher precision attributes.
+This resulting framebuffer could be used as a vertex-buffer in another frame for rendering pointsprites.
+
+For higher-precision buffers representing particles, this technique is [explained in this article (in German)](https://wiki.delphigl.com/index.php/GLSL_Partikel_2).
