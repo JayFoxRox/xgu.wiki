@@ -43,3 +43,12 @@ This can be used to avoid consuming a texture unit for low-frequency environment
 Because of this, this technique also allows to sample more than 4 environments at once.
 
 This is particularly interesting for image based lighting.
+
+## Particle system using vertex-programs
+
+Vertex programs can be used to implement a particle-system like that [explained in this video](https://www.youtube.com/watch?v=JK1aV_mzH3A) (Also [another video showing some of the controls](https://www.youtube.com/watch?v=bIjrSvGddDQ))
+
+This would free the CPU from doing other tasks.
+
+Ideally our implementation of the particle system for the sample would also support precomputed collisions by calculating the time of collision, setting the particle lifetime accordingly, and enabling a particle in another particle system which would reflect the particle with collision response (bouncing / sliding / ...).
+This pre-computation would probably have to be done on the CPU, but it's hopefully cheap enough to compute.
