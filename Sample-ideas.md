@@ -1,0 +1,34 @@
+This article focuses on samples that should be added to XGU.
+
+## Dual Paraboloid Reflection Mapping
+
+Dual Paraboloid could be a trade of between quality and performance, in comparison to spheremaps and cubemaps for static environment maps.
+We might be able to save a lot of memory and computations using dual paraboloid maps for realtime reflections (over cubemaps).
+
+**Rendering the maps**
+
+Rendering the maps has the drawback of requiring vertex shaders, but should otherwise be straightforward.
+We might also require an additional clipplane / texture unit.
+However, we might also be able to resort to hardware clipping, thereby leaving the pixel-processing untouched, for the user to be used.
+
+**Using the maps**
+
+If we are willing to use more than 1 texture unit, this becomes trivial. Use a separate map for front and back.
+
+If we only want to use 1 texture unit, it should be possible to use a 3D texture which has a depth of 2 if we sacrifice mipmapping.
+
+For mipmapping support, we can potentially use [what's proposed in this ImgTec document in the section "2.2.2.Render to Two Faces of a CubeMap Texture"](http://cdn.imgtec.com/sdk-documentation/Dual+Paraboloid+Environment+Mapping.Whitepaper.pdf). The rest of this section focuses on that technique.
+
+A potential issue with the ImgTec solution is that they do the `step` function in the fragment shader which likely isn't possible on original Xbox. So there might be many issues when a polygon is spanning both paraboloids.
+As a potential workaround, we could attempt to reduce the Z coordinate to a single bit in the vertex program, to be scaled back in the texture-matrix. The idea here is to severly hurt the interpolation, to get a more binary output. It is not known if this works.
+
+On original Xbox, we also have free control over the memory map, so we could potentially try this to avoid waste of memory (for unused cubemap faces):
+```c
+uint8_t* sparse = MmAllocateContiguousMemoryEx(0x8000, 0, MAX_RAM, 0, Protect); // Find us 8 pages
+MmFreeContiguousMemory(sparse); // Free those 8 pages
+MmAllocateContiguousMemoryEx(0x3000, &sparse[0x0], &sparse[0x0]+FIXME, 0, Protect); // Reclaim 3 pages
+MmAllocateContiguousMemoryEx(0x2000, &sparse[0x6000], &sparse[0x6000]+FIXME, 0, Protect); // Reclaim 2 pages near the end
+```
+
+Alternatively, to avoid memory issues, interleaving 3 different reflection probes would also be possible to avoid this waste of memory (would still require one texture-stage per lookup).
+
