@@ -83,3 +83,6 @@ There might be situations where the user wants to invert or post-process their i
 We should have a sample which shows how do arbitrary mappings using a lookup-table with different options that are possible on the GPU.
 This includes 1D LUTs, 2D LUTs and potentially 3D LUTs.
 
+## Fake HDR by storing brightness in alpha channel
+
+This is the [technique that has been explained in this document (Slide 15-17)](https://web.archive.org/web/20060430122745/http://www.daionet.gr.jp/~masa/archives/GDC2004/GDC2004_PIoHDRR_EN.ppt).
