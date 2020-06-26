@@ -64,3 +64,12 @@ On the original Xbox, we have the benefit of knowing the GPU formats. So we are 
 This resulting framebuffer could be used as a vertex-buffer in another frame for rendering pointsprites.
 
 For higher-precision buffers representing particles, this technique is [explained in this article (in German)](https://wiki.delphigl.com/index.php/GLSL_Partikel_2).
+
+## Gamma decoding and encoding
+
+While the GPU computations should be done in linear-space (and limited to LDR), most textures are stored in sRGB or linear HDR formats.
+We should provide a sample which shows how to re-encode those input textures to gamma 2.0 (which is GPU compatible), and how to decode them on the GPU.
+The assumption is that we gain a bit by doing the decoding on the GPU (but this has to be confirmed still).
+
+For encoding textures on the GPU we don't have many options, so we'd likely have to resort to returning linear results.
+We can try different approximations, but we'd lose more precision because we also have to encode a mapping from our custom format to gamma 2.2 (or whatever the display device expects) in the GPU gamma table.
