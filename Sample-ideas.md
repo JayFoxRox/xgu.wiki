@@ -32,3 +32,14 @@ MmAllocateContiguousMemoryEx(0x2000, &sparse[0x6000], &sparse[0x6000]+FIXME, 0, 
 
 Alternatively, to avoid memory issues, interleaving 3 different reflection probes would also be possible to avoid this waste of memory (would still require one texture-stage per lookup).
 
+## Spherical Harmonics
+
+*@JayFoxRox has already started implementation of this technique.*
+
+[Code for this technique can be found in Appendix A10 of this document](https://www.ppsloan.org/publications/StupidSH36.pdf).
+
+Spherical harmonics can be implemented on original Xbox using vertex programs.
+This can be used to avoid consuming a texture unit for low-frequency environment maps.
+Because of this, this technique also allows to sample more than 4 environments at once.
+
+This is particularly interesting for image based lighting.
