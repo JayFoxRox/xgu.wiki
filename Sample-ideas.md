@@ -86,3 +86,8 @@ This includes 1D LUTs, 2D LUTs and potentially 3D LUTs.
 ## Fake HDR by storing brightness in alpha channel
 
 This is the [technique that has been explained in this document (Slide 15-17)](https://web.archive.org/web/20060430122745/http://www.daionet.gr.jp/~masa/archives/GDC2004/GDC2004_PIoHDRR_EN.ppt).
+
+## "Kawase blur" filter
+
+This blur filter has been [explained in this article](https://software.intel.com/content/www/us/en/develop/blogs/an-investigation-of-fast-real-time-gpu-based-image-blur-algorithms.html).
+It was originally developed for original Xbox and is [explained in this document (Slide 15-17)](https://web.archive.org/web/20190728103215/http://www.daionet.gr.jp:80/~masa/archives/GDC2003_DSTEAL.ppt).
